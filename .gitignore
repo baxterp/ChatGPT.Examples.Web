@@ -362,3 +362,4 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /OpenAI.ChatGPT.Examples.Web/appsettings.json
+/OpenAI.ChatGPT.Examples.Web/appsettings.Development.json

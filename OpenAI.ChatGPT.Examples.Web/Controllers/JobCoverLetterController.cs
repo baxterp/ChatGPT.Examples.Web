@@ -7,11 +7,13 @@ namespace OpenAI.ChatGPT.Examples.Web.Controllers
 {
     public class JobCoverLetterController : Controller
     {
-        IFileHelper _fileHelper;
+        private readonly IFileHelper _fileHelper;
+        private readonly OpenAIHelper _openAIHelper;
 
-        public JobCoverLetterController(IFileHelper fileHelper) // DI
+        public JobCoverLetterController(IFileHelper fileHelper, OpenAIHelper openAIHelper)
         {
             _fileHelper = fileHelper;
+            _openAIHelper = openAIHelper;
         }
 
         [Route("~/[controller]/")]
@@ -26,14 +28,12 @@ namespace OpenAI.ChatGPT.Examples.Web.Controllers
         [Route("[controller]/GetJobCoverLetter")]
         public IActionResult GetJobCoverLetter([FromBody] List<string> prompts)
         {
-            OpenAIHelper openAIHelper = new OpenAIHelper();
-
             var chatMessageList = new List<ChatMessage>();
             foreach (var prompt in prompts)
             {
                 chatMessageList.Add(new UserChatMessage(prompt));
             }
-            var textResponse = openAIHelper.GetReponseFromPrompts(chatMessageList);
+            var textResponse = _openAIHelper.GetReponseFromPrompts(chatMessageList);
 
             return Json(textResponse);
         }

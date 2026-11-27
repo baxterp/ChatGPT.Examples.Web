@@ -9,6 +9,13 @@ namespace OpenAI.ChatGPT.Examples.Web.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly OpenAIHelper _openAIHelper;
+
+        public HomeController(OpenAIHelper openAIHelper)
+        {
+            _openAIHelper = openAIHelper;
+        }
+
         public IActionResult Index()
         {
             return View();
@@ -18,14 +25,12 @@ namespace OpenAI.ChatGPT.Examples.Web.Controllers
         [Route("[controller]/GetPromptResponse")]
         public IActionResult GetPromptResponse([FromBody] List<string> prompts)
         {
-            OpenAIHelper openAIHelper = new OpenAIHelper();
-
             var chatMessageList = new List<ChatMessage>();
             foreach (var prompt in prompts)
             {
                 chatMessageList.Add(new UserChatMessage(prompt));
             }
-            var textResponse = openAIHelper.GetReponseFromPrompts(chatMessageList);
+            var textResponse = _openAIHelper.GetReponseFromPrompts(chatMessageList);
 
             return Json(textResponse);
         }

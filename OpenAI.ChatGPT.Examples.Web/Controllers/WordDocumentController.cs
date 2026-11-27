@@ -8,6 +8,13 @@ namespace OpenAI.ChatGPT.Examples.Web.Controllers
     [Route("~/[controller]/")]
     public class WordDocumentController : Controller
     {
+        private readonly OpenAIHelper _openAIHelper;
+
+        public WordDocumentController(OpenAIHelper openAIHelper)
+        {
+            _openAIHelper = openAIHelper;
+        }
+
         public IActionResult Index()
         { 
             return View();
@@ -34,7 +41,6 @@ namespace OpenAI.ChatGPT.Examples.Web.Controllers
             if (string.IsNullOrEmpty(text))
                 return BadRequest("No content found in the document");
 
-            OpenAIHelper openAIHelper = new OpenAIHelper();
             string systemPrompt = "You are required to summerise the following text, in no more 200 words";
             string userPrompt = text;
 
@@ -42,7 +48,7 @@ namespace OpenAI.ChatGPT.Examples.Web.Controllers
             chatMessageList.Add(systemPrompt);
             chatMessageList.Add(userPrompt);
 
-            var textResponse = openAIHelper.GetReponseFromPrompts(chatMessageList);
+            var textResponse = _openAIHelper.GetReponseFromPrompts(chatMessageList);
 
             return Ok(textResponse);
         }

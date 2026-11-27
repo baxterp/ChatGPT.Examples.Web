@@ -8,6 +8,7 @@ try
     // Add services to the container.
     builder.Services.AddControllersWithViews();
     builder.Services.AddSingleton<IFileHelper, FileHelper>();
+    builder.Services.AddSingleton<OpenAIHelper>();
 
     var app = builder.Build();
 

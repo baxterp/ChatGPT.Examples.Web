@@ -1,19 +1,25 @@
-﻿using Microsoft.AspNetCore.Http.HttpResults;
-using OpenAI.Chat;
-using OpenAI.ChatGPT.Examples.Web.Interfaces;
-using System;
+﻿using OpenAI.Chat;
 
 namespace OpenAI.ChatGPT.Examples.Web.Helpers
 {
     public class OpenAIHelper
     {
+        private readonly IConfiguration _configuration;
+
+        public OpenAIHelper(IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+
         private ChatClient CreateChatClient()
         {
             try
             {
-                //var openAiApiKey = Environment.GetEnvironmentVariable("OpenAIKey", EnvironmentVariableTarget.User);
-                var openAiApiKey = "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";                
-                
+                var openAiApiKey = _configuration["OpenAI:ApiKey"];
+
+                if (string.IsNullOrWhiteSpace(openAiApiKey))
+                    throw new InvalidOperationException("OpenAI:ApiKey is not configured.");
+
                 ChatClient client = new(model: "gpt-5.2", apiKey: openAiApiKey);
 
                 return client;

@@ -125,6 +125,30 @@ header {
         border-color: var(--dark-border);
     }
 
+/* Form dropdown menu */
+main .jumbotron .dropdown-menu {
+    min-width: 120px;
+    padding: 0.35rem;
+    border: 1px solid var(--dark-border);
+    border-radius: 8px;
+    background: #182337 !important;
+    box-shadow: var(--dark-shadow);
+}
+
+main .jumbotron .dropdown-item {
+    padding: 0.5rem 0.65rem;
+    border-radius: 6px;
+    color: var(--dark-muted) !important;
+    font-size: 0.9rem;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+main .jumbotron .dropdown-item:hover,
+main .jumbotron .dropdown-item:focus {
+    color: var(--dark-text) !important;
+    background: rgba(91, 58, 166, 0.45) !important;
+}
+
 /* Main content */
 main {
     padding-top: 1.5rem;
@@ -195,7 +219,7 @@ main .jumbotron {
         position: relative;
         margin-bottom: 1rem;
         color: #ffffff;
-        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-size: clamp(1.35rem, 3vw, 2rem);
         font-weight: 750;
         letter-spacing: -0.035em;
     }
@@ -203,6 +227,7 @@ main .jumbotron {
     main .jumbotron .lead {
         position: relative;
         color: var(--dark-muted);
+        font-size: 1.1rem;
         line-height: 1.7;
     }
 
@@ -287,6 +312,29 @@ main .jumbotron {
 
 ::placeholder {
     color: #64748b;
+}
+
+/* Form button colours */
+main .jumbotron #dropdownMenuButton,
+main .jumbotron button.btn-primary {
+    color: #dbe4f0 !important;
+    border-color: rgba(139, 92, 246, 0.4) !important;
+    background: linear-gradient(135deg, #5b3aa6, #374391) !important;
+}
+
+main .jumbotron #dropdownMenuButton:hover,
+main .jumbotron #dropdownMenuButton:focus,
+main .jumbotron button.btn-primary:hover:not(:disabled),
+main .jumbotron button.btn-primary:focus-visible {
+    color: #eef2ff !important;
+    border-color: rgba(34, 211, 238, 0.65) !important;
+    background: linear-gradient(135deg, #6b4bb8, #4054a0) !important;
+}
+
+main .jumbotron button.btn-primary:disabled {
+    color: var(--dark-muted) !important;
+    border-color: var(--dark-border) !important;
+    background: #273449 !important;
 }
 
 /* Footer */
